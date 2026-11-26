@@ -339,6 +339,7 @@ main > .page {
    not selectable, not announced, and never reaches copied text or schema. */
 .tag {
   font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--text-quiet);
   white-space: nowrap;
 
@@ -403,7 +404,7 @@ main > .page {
 
 .search-result {
   display: block;
-  padding: 1.25rem;
+  padding: 1.125rem 1.25rem 0.875rem;
   color: inherit;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -472,7 +473,9 @@ main > .page {
   font-size: 0.875rem;
   color: var(--text-muted);
   line-height: 1.6;
-  margin: 0;
+  margin: 0.5rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
   display: -webkit-box;
   line-clamp: 2;
   -webkit-line-clamp: 2;
@@ -485,7 +488,6 @@ main > .page {
   flex-wrap: wrap;
   column-gap: 0.6rem;
   row-gap: 0.3rem;
-  margin-top: 0.75rem;
 }
 
 .search-empty,

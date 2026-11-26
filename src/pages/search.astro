@@ -169,8 +169,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <time class="search-result-date" datetime="${escapeHtml(r.dateTime)}">${highlightWithPattern(r.dateText, pattern)}</time>
             </div>
             <h2 class="search-result-title">${highlightWithPattern(r.titleHtml, pattern)}</h2>
-            ${snippet ? `<p class="search-result-snippet">${highlightWithPattern(escapeHtml(snippet), pattern)}</p>` : ''}
             ${tagsHtml}
+            ${snippet ? `<p class="search-result-snippet">${highlightWithPattern(escapeHtml(snippet), pattern)}</p>` : ''}
           </a>`;
       };
 

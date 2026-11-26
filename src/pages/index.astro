@@ -44,7 +44,6 @@ const heroTail = heroName.slice(heroSplitAt);
     <div class="container">
       <div class="section-header">
         <h2>Latest Articles</h2>
-        <a href="/articles/" class="section-link">View all</a>
       </div>
       <div class="grid-1">
         {latestArticles.map((article) => (
@@ -58,6 +57,14 @@ const heroTail = heroName.slice(heroSplitAt);
           />
         ))}
       </div>
+      <div class="section-actions section-actions--split">
+        <a href="/articles/" class="action-cell">
+          Browse all {allArticles.length} articles <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="action-cell" data-random-article>
+          Random article <span class="action-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -65,7 +72,6 @@ const heroTail = heroName.slice(heroSplitAt);
     <div class="container">
       <div class="section-header">
         <h2>Recent Projects</h2>
-        <a href="/projects/" class="section-link">View all</a>
       </div>
       <div class="grid-2">
         {latestProjects.map((project) => (
@@ -78,6 +84,11 @@ const heroTail = heroName.slice(heroSplitAt);
             url={`/projects/${project.id}/`}
           />
         ))}
+      </div>
+      <div class="section-actions">
+        <a href="/projects/" class="action-cell">
+          Browse all {allProjects.length} projects <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -208,13 +219,73 @@ const heroTail = heroName.slice(heroSplitAt);
     margin: 0;
   }
 
-  .section-link {
-    font-size: 0.8125rem;
-    color: var(--text-dim);
+  /* Card-like entry point: two quiet actions on one surface, with the
+     bottom (surface, borders and divider) fading into the page. */
+  .section-actions {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    margin-top: 1rem;
+    padding: 1.25rem 1.25rem 2.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+
+  /* Full-height hairline; it fades with the rest of the surface. */
+  .section-actions--split::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--border-subtle);
+    pointer-events: none;
+  }
+
+  .action-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+    transition: color 0.2s ease;
 
     &:hover {
       color: var(--accent);
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    &:disabled {
+      color: var(--text-dim);
+      cursor: progress;
+    }
+  }
+
+  .action-arrow {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    transition: translate 0.2s ease;
+  }
+
+  .action-cell:hover .action-arrow {
+    translate: 0.2rem 0;
   }
 
   .grid-1 {
@@ -245,5 +316,37 @@ const heroTail = heroName.slice(heroSplitAt);
     .grid-2 {
       grid-template-columns: 1fr;
     }
+
+    .section-actions {
+      grid-template-columns: 1fr;
+      row-gap: 0.75rem;
+    }
+
+    .section-actions--split::before {
+      display: none;
+    }
   }
 </style>
+
+<script>
+  const randomButton = document.querySelector<HTMLButtonElement>('[data-random-article]');
+
+  randomButton?.addEventListener('click', async () => {
+    randomButton.disabled = true;
+    try {
+      // The prerendered search index already excludes drafts and carries
+      // both type and url, so no new endpoint or bundle dependency is needed.
+      const response = await fetch('/api/search-index.json');
+      if (!response.ok) throw new Error('Search index unavailable');
+      const docs: { type: string; url: string }[] = await response.json();
+      const articles = docs.filter((doc) => doc.type === 'article');
+      if (articles.length === 0) throw new Error('No articles in index');
+      const pick = articles[Math.floor(Math.random() * articles.length)]!;
+      window.location.assign(pick.url);
+    } catch {
+      window.location.assign('/articles/');
+    } finally {
+      randomButton.disabled = false;
+    }
+  });
+</script>

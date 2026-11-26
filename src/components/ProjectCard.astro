@@ -14,19 +14,21 @@ const { title, date, type, tags, summary, url } = Astro.props;
 ---
 
 <article class="card project-card">
-  <div class="project-card-header">
-    <span class="type-badge">{type}</span>
-    <time datetime={date.toISOString()}>{formatDate(date)}</time>
-  </div>
-  <h2 class="project-card-title"><a href={url}>{title}</a></h2>
-  <p class="project-card-summary">{summary}</p>
-  {tags.length > 0 && (
-    <div class="project-card-tags">
-      {tags.map((tag) => (
-        <span class="tag">{tag}</span>
-      ))}
+  <div class="project-card-head">
+    <div class="project-card-meta">
+      <span class="type-badge">{type}</span>
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
     </div>
-  )}
+    <h2 class="project-card-title"><a href={url}>{title}</a></h2>
+    {tags.length > 0 && (
+      <div class="project-card-tags">
+        {tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )}
+  </div>
+  <p class="project-card-summary">{summary}</p>
 </article>
 
 <style>
@@ -34,13 +36,20 @@ const { title, date, type, tags, summary, url } = Astro.props;
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.25rem;
+    padding: 1.125rem 1.25rem 0.875rem;
   }
 
-  .project-card-header {
+  /* Equal-height grid rows stretch the card; the head absorbs the slack so
+     the separated summary still meets the bottom edge across a row. */
+  .project-card-head {
+    flex: 1 0 auto;
+  }
+
+  .project-card-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
     font-size: 0.8125rem;
     color: var(--accent-gold);
     margin-bottom: 0.5rem;
@@ -80,26 +89,28 @@ const { title, date, type, tags, summary, url } = Astro.props;
     }
   }
 
-  .project-card-summary {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Equal-height grid rows stretch the card; the tag row absorbs the slack
-     so tags meet the bottom edge even when the summary runs short. The
-     padding keeps the ArticleCard-parity 0.5rem minimum gap. */
   .project-card-tags {
     display: flex;
     flex-wrap: wrap;
     column-gap: 0.6rem;
     row-gap: 0.3rem;
-    margin-top: auto;
+  }
+
+  /* Same separator as ArticleCard: tags belong above the rule, the excerpt
+     below it. Equal-height rows give every description two lines of room,
+     so a one-line excerpt (e.g. WALL-E) never pulls its rule out of line. */
+  .project-card-summary {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    /* Two 1.6-line rows of 0.875rem text + 0.5rem padding + 1px border. */
+    min-height: calc(3.3rem + 1px);
+    margin: 0.5rem 0 0;
     padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
