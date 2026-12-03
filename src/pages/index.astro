@@ -7,7 +7,7 @@ import { truncate } from '../lib/utils';
 import { SITE } from '../config';
 
 const allArticles = await getPublishedArticles();
-const latestArticles = allArticles.slice(0, 4);
+const latestArticles = allArticles.slice(0, 5);
 
 const allProjects = await getPublishedProjects();
 const latestProjects = allProjects.slice(0, 4);
@@ -302,7 +302,10 @@ const heroTail = heroName.slice(heroSplitAt);
 
   @media (max-width: 640px) {
     .hero {
-      padding: calc(4rem + 2.75rem + 1rem) 0 4rem;
+      /* Cancel the browser's default body margin so the glow reaches both
+         screen edges; pad the inner container back to keep text aligned. */
+      margin-inline: calc(50% - 50vw);
+      padding: calc(4rem + 2.75rem + 1rem) calc(50vw - 50%) 4rem;
     }
 
     .hero::before {

@@ -8,6 +8,12 @@ export const LATIN_READING_SPEED = 200;
 export const TRUNCATE_CJK = 125;
 export const TRUNCATE_LATIN = 250;
 
+export interface StripOptions {
+  // Separator for source line breaks; a space by default. Verse excerpts use
+  // a full-width slash so the poem's line breaks stay visible in one line.
+  lineBreak?: string;
+}
+
 function isCjkDominant(text: string): boolean {
   let cjk = 0;
   let total = 0;
@@ -41,7 +47,7 @@ function stripHtml(text: string): string {
     .replace(/<\/?[A-Za-z][^<>]*?\/?>/g, ' ');
 }
 
-export function stripMarkdown(text: string): string {
+export function stripMarkdown(text: string, options: StripOptions = {}): string {
   const withoutAutolink = stripFencedBlocks(stripFrontmatter(stripMath(text))).replace(
     /<(https?:[^>\s]+)>/g,
     '$1'
@@ -72,7 +78,7 @@ export function stripMarkdown(text: string): string {
     .split('\n')
     .map((line) => line.replace(/[ \t\u3000]+/g, ' ').trim())
     .filter(Boolean)
-    .join(' ')
+    .join(options.lineBreak ?? ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -81,11 +87,21 @@ export function stripForReading(text: string): string {
   return stripMarkdown(text);
 }
 
-export function truncate(text: string, length?: number): string {
-  const stripped = stripMarkdown(text);
-  const limit = length ?? (isCjkDominant(stripped) ? TRUNCATE_CJK : TRUNCATE_LATIN);
+export function truncate(text: string, length?: number, options?: StripOptions): string {
+  const plain = stripMarkdown(text);
+  const limit = length ?? (isCjkDominant(plain) ? TRUNCATE_CJK : TRUNCATE_LATIN);
+  const stripped = options?.lineBreak ? stripMarkdown(text, options) : plain;
   if (stripped.length <= limit) return stripped;
-  return stripped.slice(0, limit) + '…';
+  let cut = stripped.slice(0, limit);
+  // A dangling separator before the ellipsis would read as an extra line.
+  if (options?.lineBreak && cut.endsWith(options.lineBreak)) {
+    cut = cut.slice(0, -options.lineBreak.length);
+  }
+  return cut + '…';
+}
+
+export function isChineseVerse(tags: string[] = [], body: string = ''): boolean {
+  return tags.includes('free verse') && isCjkDominant(stripMarkdown(body));
 }
 
 export function countWords(text: string): number {

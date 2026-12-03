@@ -45,6 +45,7 @@ quotes:
           source: 詹姆斯．鮑德溫
         - text: 說不定，我們發現自己什麼都想要，是因為已經瀕臨什麼都不想要了。
           source: 希薇亞．普拉斯
+          footer: true
         - text: 這個世界只有一個角落，你絕對可以改善，那就是你自己。
           source: 赫胥黎
         - text: 因為分心事從分心事裡分了心。
@@ -59,7 +60,6 @@ quotes:
           source: 艾倫．沃茨
         - text: 沒有經你同意，沒有人可以讓你覺得矮人一截。
           source: 愛蓮娜．羅斯福
-          footer: true
 
     - name: 知識與真理
       quotes:
@@ -107,6 +107,7 @@ quotes:
           source: 歌德
         - text: 活著，或許不只是為了「開心」而努力，而是為了在千瘡百孔的感受中，還能找到存在身而為人，最可貴的勇氣與韌性。
           source: 許皓宜
+          footer: true
         - text: 但到最後，人需要更多的勇氣，是為了要活下去，而不是自我了結。
           source: 《快樂的死》
         - text: If the hill will not come to Mahomet, Mahomet will go to the hill.
@@ -121,14 +122,17 @@ quotes:
       quotes:
         - text: 當一個好人受到傷害，所有好人定將與其同歷磨難。
           source: 尤里比底斯
+          footer: true
         - text: 太多的愛，不會帶給人榮耀或價值。
           source: 尤里比底斯
         - text: 意識形態分離了我們，而夢想和痛苦使我們走到了一起。
           source: 尤金．尤內斯庫
         - text: 最痛苦的淚水從墳墓裡流出，為了還沒有說出口的話和還沒有做過的事。
           source: 哈里特．伊莉莎白．比徹．斯托
+          footer: true
         - text: 世界上最寬闊的東西是海洋，比海洋更寬闊的是天空，而比天空更寬闊的是人的心靈。
           source: 維克多．雨果
+          footer: true
         - text: 每一個人，以宇宙的尺度來看，都是很珍貴的。就算哪個人跟你意見不合，也放他一條生路吧。
           source: 薩根
         - text: 人以信仰、以國族、以傳統區別你我，就會孕育出暴力。
@@ -137,9 +141,9 @@ quotes:
           source: 戴夫．艾格斯
         - text: 反正所有的關係終將以眼淚或死亡作別，愛與不愛殊途同歸。
           source: 穀子《無能戀愛諮商中心》
+          footer: true
         - text: 偏見是直覺的產物，歧視是文明的恥辱。
           source: 賴昭正
-          footer: true
 
     - name: 科技與媒介
       quotes:
@@ -152,6 +156,7 @@ quotes:
           source: 時歌
         - text: 當資訊的生產成本趨近於零，注意力就成了唯一稀缺的資源。
           source: 時歌
+          footer: true
         - text: Make it work, make it right, make it fast.
           source: Kent Beck
           lang: en
@@ -161,12 +166,10 @@ quotes:
       quotes:
         - text: 沒有人比剛渡完假的人更需要休假。
           source: 埃爾伯特．格林．哈伯德
-          footer: true
         - text: 我非常認真地說，信仰工作的美德已對現代世界造成嚴重傷害，幸福繁榮之道，在於有計畫地減少工作。
           source: 羅素
         - text: 生活應該輕輕撫觸，不是大力勒緊。
           source: 布萊伯利
-          footer: true
         - text: 學會得到以前，應該先學會放手。
           source: 布萊伯利
         - text: 進步，代表更接近你想去的地方。但若你在途中轉錯了一個彎，這時再繼續向前走，也不會更靠近一步。
@@ -183,6 +186,7 @@ quotes:
           footer: true
         - text: 人們往往習慣憧憬那條自己沒走過的路，有穩定生活的人羨慕那些漂泊在外的旅人，而外面的旅人又羨慕家鄉的溫暖。
           source: lznauy
+          footer: true
 
     - name: 道德與和平
       quotes:
@@ -199,6 +203,7 @@ quotes:
       quotes:
         - text: 大自然裡，無一物完美，但萬物皆和諧。樹木或許扭曲彎折，奇形怪狀，但依然美麗。
           source: 愛麗絲．華克
+          footer: true
         - text: 我們基因裡的鈣、牙齒裡的鈣、血液裡的鐵、蘋果派裡的碳，全都是在塌縮星的內部形成的。星塵構成了我們。
           source: 《宇宙．宇宙》
         - text: 愈接近自然生活的人稱之「野蠻」（跟生態環境情感濃厚），愈遠離自然環境生活的人稱之「文明」（用自然科學解釋生態，沒有情感），信奉西方宗教的一神論者是「文明」（outsiders），泛靈信仰的自然主義者是「野蠻」（insiders）。
@@ -215,6 +220,7 @@ quotes:
           source: 《風之谷》
         - text: 堅強，不是面對悲傷不流一滴淚，而是擦乾眼淚後微笑面對以後的生活。
           source: 《風之谷》
+          footer: true
         - text: 如果只是把世界分為清淨和污濁兩者，是不是就反而看不到真相了呢？
           source: 《風之谷》
 

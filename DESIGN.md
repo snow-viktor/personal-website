@@ -197,7 +197,7 @@ Each accent has one muted companion (12–15% alpha) used as a fill behind full-
 ### Named Rules
 **The Solid Text Rule.** No gradient text anywhere; emphasis comes from weight or size. (Settled in the 2026-09 de-slop pass.)
 **The One Accent Rule.** One accent per element: an orange link never also carries a gold underline; metadata picks gold *or* green, not both.
-**The Atmosphere Rule.** Gradients live in ambient surfaces only — currently the homepage hero glow (three layered brand-hue radials: orange 28%, blue 20%, gold 15%, all fading to transparent). The hero stretches under the fixed header so the glow meets the nav's bottom edge through its translucent blur. Never on type, never page-wide, never animated.
+**The Atmosphere Rule.** Gradients live in ambient surfaces only — currently the homepage hero glow (three layered brand-hue radials: orange 28%, blue 20%, gold 15%, all fading to transparent). The hero stretches under the fixed header so the glow meets the nav's bottom edge through its translucent blur; on mobile the hero surface is full-bleed (its margins cancel the browser's default body margin) while its text keeps the page gutter. Never on type, never page-wide, never animated.
 **The Marker Rule.** The hero name's tail ("Viktor") carries a hand-marker highlight sweep (accent orange at 32%, hard stop, bottom third only). Highlights sit *behind* type; they never recolor it.
 
 ## Typography
@@ -223,7 +223,7 @@ Each accent has one muted companion (12–15% alpha) used as a fill behind full-
 
 ## Layout
 
-Narrow reading measure: 720px content column (`--max-width`), 960px for listings (`--max-width-wide`), 1.5rem gutters (1rem mobile). Homepage stacks one-column article cards and a two-column project grid collapsing to one column under 640px. Sections separate generously (3rem); related groups sit tight (0.75rem gaps). One breakpoint at 640px. Dates render `YYYY/MM/DD` via `Intl.DateTimeFormat('zh-TW')` with ISO `datetime` attributes.
+Narrow reading measure: 720px content column (`--max-width`), 960px for listings (`--max-width-wide`), 1.5rem gutters (0.75rem mobile). Homepage stacks one-column article cards and a two-column project grid collapsing to one column under 640px. Sections separate generously (3rem); related groups sit tight (0.75rem gaps). One breakpoint at 640px. Dates render `YYYY/MM/DD` via `Intl.DateTimeFormat('zh-TW')` with ISO `datetime` attributes.
 
 ## Elevation & Depth
 
@@ -274,6 +274,7 @@ Gently rounded rects: 8px cards and inputs, 4px code and small elements, pills (
 ### Verse
 - **Character:** Handwritten voice for `free verse`-tagged articles; body only.
 - **Style:** Self-hosted Iansui Regular (`--font-verse`, OFL-1.1, Fontsource package imported in `ArticleLayout.astro`) at 1.125rem with a relaxed 2.0 line height. Headings and metadata keep their existing faces (Serif Voice rule still holds).
+- **Summary:** Chinese-dominant `free verse` articles show line breaks as `／` in card excerpts; consecutive blank lines collapse to one `／`. Other articles keep space-joined excerpts.
 
 ### Japanese
 - **Character:** Japanese passages are rare; they get their own stack, never the global one.

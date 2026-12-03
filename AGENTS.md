@@ -1,6 +1,6 @@
 # personal-website
 
-Astro 7.x static site (`format: 'directory'`, no adapter) on Cloudflare Pages (snow-viktor.pages.dev). Node is pinned to 26.13.1 in `.node-version` — use it. Scripts are `dev` / `build` / `preview` / `astro` only; no lint, typecheck, test, or CI, and no `opencode.json`. `astro check` is not configured (would need `@astrojs/check` + `typescript`).
+Astro 7.x static site (`format: 'directory'`, no adapter) on Cloudflare Pages (snow-viktor.pages.dev). Node is pinned to 26.14.0 in `.node-version` — use it. Scripts are `dev` / `build` / `preview` / `astro` only; no lint, typecheck, test, or CI, and no `opencode.json`. `astro check` is not configured (would need `@astrojs/check` + `typescript`).
 
 ## Before coding
 
@@ -32,7 +32,7 @@ Subject: imperative, capitalized, no period, ≤ 72 chars, primary change only �
 ## Pages & data flow
 
 - `/articles/` groups by `collection` with a sticky scroll-spy nav (text links, never pills; ungrouped first, nav order = section order). `/projects/` is one flat grid.
-- Both detail routes call `getPublished*()` in `getStaticPaths` and pass prev/next as props; draft entries never get a route.
+- Both detail routes call `getPublished*()` in `getStaticPaths` and pass prev/next as props.
 - `/search/` is client-only: lazy-imports MiniSearch and fetches the prerendered `/api/search-index.json`.
 - `/rss.xml` is prerendered via `@astrojs/rss` from `getPublishedArticles()` + `truncate()` — keep excerpts there, don't grow a second pipeline.
 - `src/lib/content.ts` is the only content entrypoint (`getPublishedArticles/Projects`, `getQuoteCategories`, `groupByCollection`). Exception: `src/pages/api/search-index.json.ts` calls `getCollection` directly; draft filtering lives in `buildSearchIndex` (`src/lib/search.ts`).
