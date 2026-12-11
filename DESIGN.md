@@ -258,7 +258,7 @@ Gently rounded rects: 8px cards and inputs, 4px code and small elements, pills (
 
 ### Blockquote
 - **Character:** Editorial aside, not a callout.
-- **Style:** No border; a 2px gold vertical rule left of the content, italic muted text.
+- **Style:** No border; a 2px gold vertical rule left of the content, muted text (no italics — CJK has no true italic and the synth-slant reads as noise).
 
 ### Alerts (NOTE/TIP/IMPORTANT/WARNING/CAUTION)
 - **Source:** GitHub-style `> [!NOTE]` blockquotes, transformed at build time by `src/lib/alerts.ts` into semantic `<aside role="note">` (an alert is not a quotation, so never `<blockquote>`).

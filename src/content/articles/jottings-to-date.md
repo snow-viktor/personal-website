@@ -1,7 +1,7 @@
 ---
 title: 隨筆（至今）
 date: 2026-12-02
-tags: 
+tags:
   - introspection
   - observation
   - thought
