@@ -10,7 +10,7 @@ export const TRUNCATE_LATIN = 250;
 
 export interface StripOptions {
   // Separator for source line breaks; a space by default. Verse excerpts use
-  // a full-width slash so the poem's line breaks stay visible in one line.
+  // a full-width slash: one for a line break, two for a paragraph break.
   lineBreak?: string;
 }
 
@@ -52,7 +52,7 @@ export function stripMarkdown(text: string, options: StripOptions = {}): string 
     /<(https?:[^>\s]+)>/g,
     '$1'
   );
-  return stripHtml(withoutAutolink)
+  const lines = stripHtml(withoutAutolink)
     .replace(/^\s{0,3}import\s.+$/gm, '')
     .replace(/^\s{0,3}export\s.+$/gm, '')
     .replace(/^(\s{0,3}\[[^\]]+\]:\s*\S+.*)$/gm, '')
@@ -76,11 +76,28 @@ export function stripMarkdown(text: string, options: StripOptions = {}): string 
     .replace(/\[\^[^\]]*\]/g, '')
     .replace(/\|/g, ' ')
     .split('\n')
-    .map((line) => line.replace(/[ \t\u3000]+/g, ' ').trim())
-    .filter(Boolean)
-    .join(options.lineBreak ?? ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .map((line) => line.replace(/[ \t\u3000]+/g, ' ').trim());
+
+  // A single newline is a line break; a blank line is a paragraph break.
+  // Verse keeps them distinct (／ vs ／／); the default space separator lets
+  // both collapse to one space in the whitespace pass below.
+  const separator = options.lineBreak ?? ' ';
+  let out = '';
+  let paragraphBreak = false;
+  for (const line of lines) {
+    if (!line) {
+      if (out) paragraphBreak = true;
+      continue;
+    }
+    if (paragraphBreak) {
+      out += separator + separator;
+      paragraphBreak = false;
+    } else if (out) {
+      out += separator;
+    }
+    out += line;
+  }
+  return out.replace(/\s+/g, ' ').trim();
 }
 
 export function stripForReading(text: string): string {
@@ -94,14 +111,24 @@ export function truncate(text: string, length?: number, options?: StripOptions):
   if (stripped.length <= limit) return stripped;
   let cut = stripped.slice(0, limit);
   // A dangling separator before the ellipsis would read as an extra line.
-  if (options?.lineBreak && cut.endsWith(options.lineBreak)) {
-    cut = cut.slice(0, -options.lineBreak.length);
+  // Strip the whole trailing run so ／／ never degrades into a lone ／.
+  if (options?.lineBreak) {
+    while (cut.endsWith(options.lineBreak)) {
+      cut = cut.slice(0, -options.lineBreak.length);
+    }
   }
   return cut + '…';
 }
 
 export function isChineseVerse(tags: string[] = [], body: string = ''): boolean {
   return tags.includes('free verse') && isCjkDominant(stripMarkdown(body));
+}
+
+// Shared excerpt for article cards, the RSS feed, and article meta tags, so
+// verse line breaks (／) and paragraph breaks (／／) read the same everywhere.
+export function articleSummary(body: string, tags: string[] = []): string {
+  const options = isChineseVerse(tags, body) ? { lineBreak: '／' } : undefined;
+  return truncate(body, undefined, options);
 }
 
 export function countWords(text: string): number {

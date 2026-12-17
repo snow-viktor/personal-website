@@ -1,5 +1,5 @@
 ---
-import { truncate, formatDate, isChineseVerse } from '../lib/utils';
+import { articleSummary, formatDate } from '../lib/utils';
 
 export interface Props {
   title: string;
@@ -11,7 +11,6 @@ export interface Props {
 }
 
 const { title, date, tags, collection, summary, url } = Astro.props;
-const summaryOptions = isChineseVerse(tags, summary) ? { lineBreak: '／' } : undefined;
 ---
 
 <article class="card article-card">
@@ -27,7 +26,7 @@ const summaryOptions = isChineseVerse(tags, summary) ? { lineBreak: '／' } : un
       ))}
     </div>
   )}
-  <p class="article-card-summary">{truncate(summary, undefined, summaryOptions)}</p>
+  <p class="article-card-summary">{articleSummary(summary, tags)}</p>
 </article>
 
 <style>

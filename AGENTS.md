@@ -31,7 +31,7 @@ Imperative, capitalized, no period, ≤ 72 chars, primary change only — `Add` 
 - `src/lib/content.ts` is the only content entrypoint (`getPublishedArticles/Projects`, `getQuoteCategories`, `groupByCollection`). Exception: `src/pages/api/search-index.json.ts` calls `getCollection` directly; draft filtering lives in `buildSearchIndex` (`src/lib/search.ts`).
 - `/articles/` groups by `collection` with a sticky scroll-spy nav (text links, never pills; ungrouped first; nav order = section order); `/projects/` is one flat grid. Both detail routes compute prev/next in `getStaticPaths()` and pass them as props.
 - `/search/` is client-only: lazy-imports MiniSearch and fetches the prerendered `/api/search-index.json`. `search-client.ts` is browser-only — never import server modules from a `<script>`; `import type { SearchDoc }` is erased and fine.
-- `/rss.xml` is prerendered via `@astrojs/rss` from `getPublishedArticles()` + `truncate()` — keep excerpts there, don't start a second pipeline.
+- `/rss.xml` is prerendered via `@astrojs/rss` from `getPublishedArticles()` + `articleSummary()` (shared with cards and article meta) — keep excerpts there, don't start a second pipeline.
 - `isCjkChar()` (`src/lib/cjk.ts`) is the only CJK detector; reuse `truncate()`, `stripMarkdown()` / `stripForReading()`, `computeReadingTime()`, `formatDate()` from `utils.ts` (zh-TW display, ISO in `datetime`). Don't strip markdown with ad-hoc regexes.
 
 ## Markdown, fonts & assets

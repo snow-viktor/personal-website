@@ -28,7 +28,7 @@ A student's homework-diary-turned-personal-site: the core collection「聯絡簿
 
 - Static Astro 7.x build; no backend, no auth, no comments.
 - Dark-only theme; Traditional Chinese primary, some English-quoted material, occasional Japanese passages (furigana via `<ruby>`, tagged `lang="ja"`).
-- Rich content types beyond plain Markdown: build-time Temml MathML (zero client JS), GitHub-style alert callouts, hand-authored SVG diagrams, structured book-note headers (`BookInfo`), free-verse articles whose line breaks survive in excerpts, and MIDI playback for the school-anthem project (self-hosted `.mid` file; player JS loaded from jsDelivr on scroll).
+- Rich content types beyond plain Markdown: build-time Temml MathML (zero client JS), GitHub-style alert callouts, hand-authored SVG diagrams, structured book-note headers (`BookInfo`), free-verse articles whose line breaks (`／`) and paragraph breaks (`／／`) survive in excerpts, and MIDI playback for the school-anthem project (self-hosted `.mid` file; player JS loaded from jsDelivr on scroll).
 - `draft: true` excludes content everywhere: listings, detail routes (never built), and the search index; for quotes, both `/quotes/` and the footer rotation.
 - `trailingSlash: 'always'` — internal links end with `/`, except static files in `public/` which resolve without one.
 - Open decisions: whether the author wants an audience-facing bio/about page; whether article images need build-time sizing (no article carries an image today).

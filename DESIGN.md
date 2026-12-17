@@ -274,7 +274,7 @@ Gently rounded rects: 8px cards and inputs, 4px code and small elements, pills (
 ### Verse
 - **Character:** Handwritten voice for `free verse`-tagged articles; body only.
 - **Style:** Self-hosted Iansui Regular (`--font-verse`, OFL-1.1, Fontsource package imported in `ArticleLayout.astro`) at 1.125rem with a relaxed 2.0 line height. Headings and metadata keep their existing faces (Serif Voice rule still holds).
-- **Summary:** Chinese-dominant `free verse` articles show line breaks as `／` in card excerpts; consecutive blank lines collapse to one `／`. Other articles keep space-joined excerpts.
+- **Summary:** Chinese-dominant `free verse` articles show line breaks as `／` and paragraph breaks (blank lines) as `／／` in card excerpts; runs of blank lines collapse to one `／／`. Other articles keep space-joined excerpts.
 
 ### Japanese
 - **Character:** Japanese passages are rare; they get their own stack, never the global one.

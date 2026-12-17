@@ -4,7 +4,7 @@ import PrevNext from '../components/PrevNext.astro';
 // Handwritten CJK face for `free verse` bodies; article-scoped so only
 // article pages pay for its unicode-range CSS.
 import '@fontsource/iansui';
-import { formatDate, truncate } from '../lib/utils';
+import { formatDate, articleSummary } from '../lib/utils';
 import { SITE } from '../config';
 
 export interface Props {
@@ -20,7 +20,7 @@ export interface Props {
 }
 
 const { title, date, body, tags = [], collection, readingTime, isVerse = false, prev, next } = Astro.props;
-const description = body ? truncate(body) : undefined;
+const description = body ? articleSummary(body, tags) : undefined;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
